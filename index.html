@@ -18,6 +18,7 @@
     ?oda=KOD  çalışma odası    → cosmos://oda/KOD
     ?a=KOD    arkadaş ekle     → cosmos://a/KOD
     ?p=KOD    defterin PDF'i   → doğrudan PDF (Cosmos gerekmez)
+    ?sil=1    hesap/veri silme (Play veri güvenliği formundaki adres)
 */
 :root{--yazi:#37352F;--gri:#787774;--soluk:#9B9A97;--cizgi:#ECEBE8;--kutu:#F7F6F3;--vurgu:#8F86B0;--dugme:#DAD7E4;--dugmeYazi:#3E3760;--gok:#0D0D1F}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -40,6 +41,14 @@ a.dugme.ikinci{background:var(--kutu);color:var(--yazi);font-size:15px;height:48
 .magaza{margin-top:28px;border-top:1px solid var(--cizgi);padding-top:20px}
 .magaza p{font-size:14px;color:var(--gri);line-height:1.5}
 .not{font-size:13px;color:var(--soluk);line-height:1.5;margin-top:18px}
+.sil{margin-top:6px}
+.sil h2{font-size:17px;margin-top:24px;letter-spacing:-.01em}
+.sil p,.sil li{font-size:15px;line-height:1.55;color:var(--gri)}
+.sil p{margin-top:8px}
+.sil ol,.sil ul{margin:8px 0 0 20px}
+.sil li{margin-top:4px}
+.sil b{color:var(--yazi);font-weight:600}
+.sil hr{border:0;border-top:1px solid var(--cizgi);margin:28px 0 4px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -58,6 +67,31 @@ a.dugme.ikinci{background:var(--kutu);color:var(--yazi);font-size:15px;height:48
     <a class="dugme ikinci" id="android" href="https://play.google.com/store/apps/details?id=com.albaymahoni01.cosmos">Google Play'den indir</a>
   </div>
   <p class="not" id="not" hidden></p>
+  <section class="sil" id="sil" hidden>
+    <h2>Kısaca</h2>
+    <p>Cosmos (geliştirici: Side Quest Developers) hesap açmadan çalışır. Arkadaş özelliklerini açtığında yalnızca takma adla, e-postasız ve şifresiz bir hesap oluşur. Bu hesabı ve sunucudaki tüm verilerini istediğin an silebilirsin.</p>
+    <h2>Uygulamadan</h2>
+    <ol>
+      <li>Cosmos'u aç, <b>Profil › Ayarlar</b>'a gir.</li>
+      <li><b>Arkadaş verilerimi sil</b>'e dokun, ardından <b>Emin misin? Dokun, sil</b>'e dokun.</li>
+    </ol>
+    <h2>E-postayla</h2>
+    <p>Uygulamaya ulaşamıyorsan <b>mahosika@gmail.com</b> adresine konu satırına "Cosmos veri silme" yazıp takma adını ya da arkadaş kodunu gönder. Talebin 30 gün içinde yerine getirilir.</p>
+    <h2>Neler silinir</h2>
+    <ul>
+      <li>Takma adın, avatarın ve hesap kimliğin</li>
+      <li>Arkadaş listen, arkadaşlık istekleri, engellediklerin ve dürtmeler</li>
+      <li>Paylaştığın defterler, fotoğrafları ve PDF linkleri</li>
+      <li>Bildirim gönderebilmek için kaydedilen cihaz bildirim anahtarı</li>
+    </ul>
+    <p>Silme hemen ve kalıcı olarak yapılır. Çalışma süren, gezegenlerin, konuların ve notların zaten yalnızca telefonunda durur ve sunucuya gönderilmez. Onlar uygulamayı kaldırdığında silinir.</p>
+    <hr>
+    <h2>Delete your account and data</h2>
+    <p>Cosmos (developer: Side Quest Developers) works without an account. When you turn on friend features, an anonymous account is created with a nickname only (no email or password). You can delete it and all of its server data at any time.</p>
+    <p><b>In the app:</b> open Cosmos, go to <b>Profil › Ayarlar</b>, tap <b>Arkadaş verilerimi sil</b> (Delete my friend data) and confirm.</p>
+    <p><b>By email:</b> write to <b>mahosika@gmail.com</b> with the subject "Cosmos data deletion" and your nickname or friend code. Requests are completed within 30 days.</p>
+    <p><b>What is deleted:</b> nickname, avatar and account ID; friends, requests, blocks and nudges; shared notebooks, their photos and PDF links; the device push token. Deletion is immediate and permanent. Study time, planets, topics and notes stay only on your phone and are never sent to the server; they are removed when you uninstall the app.</p>
+  </section>
 </main>
 <script>
 // App Store Connect › Uygulama Bilgileri › Apple Kimliği (sayılar). Boşsa App Store'da arama açılır.
@@ -82,6 +116,15 @@ var SUPABASE = "https://pmtnuthizbybmylnckli.supabase.co";
   if (android) ios.hidden = true;
 
   var q = new URLSearchParams(location.search);
+  if (q.has("sil")) {
+    document.title = "Cosmos · Hesap ve veri silme";
+    document.getElementById("et").textContent = "HESAP VE VERİ SİLME";
+    document.getElementById("baslik").textContent = "Verilerini silmek";
+    document.getElementById("alt").textContent = "Arkadaş özellikleri için oluşan hesabı ve sunucudaki verileri nasıl silersin.";
+    document.getElementById("magaza").hidden = true;
+    document.getElementById("sil").hidden = false;
+    return;
+  }
   function temiz(v) { return (v || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); }
   var tur = null, kod = "";
   ["p", "d", "oda", "a"].forEach(function (t) { if (!tur && q.get(t)) { tur = t; kod = temiz(q.get(t)); } });
