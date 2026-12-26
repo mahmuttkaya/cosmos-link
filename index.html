@@ -53,7 +53,7 @@ a.dugme.ikinci{background:var(--kutu);color:var(--yazi);font-size:15px;height:48
   <div class="kod" id="kodKutu" hidden><span id="kodEt">kod</span><code id="kod"></code></div>
   <a class="dugme" id="ac" href="#" hidden>Cosmos'ta aç</a>
   <div class="magaza" id="magaza">
-    <p id="magazaYazi">Cosmos telefonunda yüklü değilse önce indir, sonra bu sayfaya dönüp "Cosmos'ta aç"a dokun.</p>
+    <p id="magazaYazi">Cosmos telefonunda yüklü değilse önce indir, sonra bu linke yeniden dokun.</p>
     <a class="dugme ikinci" id="ios" href="#">App Store'dan indir</a>
     <a class="dugme ikinci" id="android" href="https://play.google.com/store/apps/details?id=com.albaymahoni01.cosmos">Google Play'den indir</a>
   </div>
@@ -118,6 +118,12 @@ var SUPABASE = "https://pmtnuthizbybmylnckli.supabase.co";
   document.getElementById("kod").textContent = kod;
   document.getElementById("kodKutu").hidden = false;
   var uygulama = "cosmos://" + tur + "/" + kod;
+  // Android: intent linki — Cosmos yüklüyse açar, değilse Play sayfasına gider
+  // (WhatsApp/Instagram tarayıcısında "sayfa açılamadı" hatası çıkmaz).
+  if (android) {
+    uygulama = "intent://" + tur + "/" + kod + "#Intent;scheme=cosmos;package=com.albaymahoni01.cosmos;S.browser_fallback_url=" +
+      encodeURIComponent("https://play.google.com/store/apps/details?id=com.albaymahoni01.cosmos") + ";end";
+  }
   var ac2 = document.getElementById("ac");
   ac2.href = uygulama; ac2.hidden = false;
   if (tur === "a") {
@@ -125,8 +131,8 @@ var SUPABASE = "https://pmtnuthizbybmylnckli.supabase.co";
     n.textContent = "Açılmazsa: Cosmos › Evren › Arkadaşlar › Arkadaş ekle'ye bu kodu yaz.";
     n.hidden = false;
   }
-  // Yüklüyse kendiliğinden açılmayı dene (bazı uygulama içi tarayıcılar engeller; düğme her zaman çalışır).
-  setTimeout(function () { location.href = uygulama; }, 350);
+  // Kendiliğinden açmıyoruz: iPhone'da Cosmos yüklü değilse Safari hata verir,
+  // uygulama içi tarayıcılar da engelliyor. Kişi sayfayı görüp düğmeye dokunur.
 })();
 </script>
 </body>
